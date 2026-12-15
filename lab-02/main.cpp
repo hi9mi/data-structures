@@ -36,6 +36,10 @@ public:
     // for (int i = n - 1; i >= 0; i--) {
     //   std::cout << elements[i] << "\n";
     // }
+    if (empty()) {
+      std::cout << "Stack is empty. Nothing to print\n";
+      return;
+    }
 
     for (auto it = elements.rbegin(); it != elements.rend(); it++) {
       std::cout << *it << "\n";
@@ -55,32 +59,32 @@ int main() {
     return 1;
   }
 
-  // std::cout << "\n";
+  if (n > 0) {
+    std::cout << "Enter stack elements: ";
 
-  std::cout << "Enter stack elements: ";
+    for (int i = 0; i < n; i++) {
+      int element;
 
-  for (int i = 0; i < n; i++) {
-    int element;
+      if (!(std::cin >> element)) {
+        std::cout << "Invalid stack element\n";
+        return 1;
+      }
 
-    if (!(std::cin >> element)) {
-      std::cout << "Invalid stack element\n";
-      return 1;
+      stack.push(element);
     }
-
-    stack.push(element);
   }
 
   std::cout << "Stack size before print: " << stack.size() << "\n";
 
   stack.print();
 
-  std::cout << "Stack size before print: " << stack.size() << "\n";
+  std::cout << "Stack size after print: " << stack.size() << "\n";
 
   std::cout << "Clearing stack...\n";
 
   stack.clear();
 
-  std::cout << "Stack size after clear:" << stack.size() << "...\n";
+  std::cout << "Stack size after clear: " << stack.size() << "\n";
 
   if (stack.empty()) {
     std::cout << "Stack is empty\n";
