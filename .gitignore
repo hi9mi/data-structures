@@ -2,3 +2,5 @@ build/
 *.out
 *.exe
 *.o
+# Rust
+/rust/target/
